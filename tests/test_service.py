@@ -61,3 +61,7 @@ def test_claim_invalid_claimer_fails(sample_db, claimer):
     assert service.claim(sample_db, 3, "王小明")["ok"] is False
     res = service.claim(sample_db, 1, claimer)
     assert res["ok"] is False
+
+    # W12 第一輪
+def test_w12_count_waiting(sample_db):
+    assert service.count_waiting(sample_db) == 3
