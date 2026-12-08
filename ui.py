@@ -7,11 +7,10 @@
 import gradio as gr
 import pandas as pd
 import service
-
 HELP_TEXT = """**使用說明**
 - 撿到東西：我在圖書館撿到一把雨傘
 - 找東西：有人撿到學生證嗎
-- 認領：我要認領3號(請同時填寫姓名)"""
+- 認領：我要認領 3 號（請同時填寫姓名）"""
 
 def build_demo (db_path, ask_fn):
 
