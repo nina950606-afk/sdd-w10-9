@@ -88,7 +88,6 @@ def test_stats_empty_category_listed(sample_db):
     assert stats["鑰匙"]["待認領"] == 0
     assert stats["鑰匙"]["已認領"] == 0
 
-
 # 統計表：雨傘那一列
 def test_stats_umbrella_row(sample_db):
     repository.mark_claimed(sample_db, 1, "王小明")
@@ -103,3 +102,12 @@ def test_w12_category_stats_after_claim(sample_db):
     assert stats["雨傘"]["總件數"] == 2
     assert stats["雨傘"]["已認領"] == 1
     assert stats["雨傘"]["待認領"] == 1
+# ---------------- W12 第二輪 ----------------
+@pytest.mark.parametrize("location, expected_ids", [
+    ("圖書館", [1]),
+    ("教室", [3]),
+    ("操場", []),
+])
+def test_w12_find_items_by_location(sample_db, location, expected_ids):
+    items = repository.find_items(sample_db, None, location)
+    assert [it["id"] for it in items] == expected_ids
