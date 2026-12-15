@@ -76,3 +76,8 @@ def test_w12_count_waiting_after_claims(sample_db, claim_ids, expected):
     for item_id in claim_ids:
         service.claim(sample_db, item_id, "小明")
     assert service.count_waiting(sample_db) == expected
+    # W14 第一輪
+def test_w14_report_message_has_office_hours(db):
+    res = service.report_found(db, "水壺", "教室", "藍色")
+    assert res["ok"] is True
+    assert "週一至週五9:00-17:00" in res["message"]
